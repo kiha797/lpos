@@ -2,17 +2,16 @@
 
 라벨포스 전용 라벨 디자인 프로그램입니다.
 
-- Windows 설치 파일: [LabelPOS-Studio-Setup.msi](dist/LabelPOS-Studio-Setup.msi) (GitHub 파일 화면에서 Download raw file 선택)
-- ZIP 실행 패키지: [LabelPOS-Studio-Offline.zip](dist/LabelPOS-Studio-Offline.zip)
 - 웹사이트 파일: `dist/`
-- MSI 설치 소스: `installer/`
 
-MSI 설치판은 Windows 10/11 64비트 기준이며, 설치 화면은 영문·편집 화면은 한글입니다. 실제 Windows 설치 및 프린터 출력 검증은 별도 필요합니다.
 
 
 라벨포스 전용 웹 및 오프라인 라벨 디자이너. 앱은 dist/의 정적 HTML/CSS/JS로 구성되며 외부 CDN, API 또는 네트워크 의존성이 없다.
 
 - 검증: `npm ci` 후 `npm run verify`
+- 화면 흐름: 처음 화면 → 엑셀 열 확인 → 전체 미리보기 → 인쇄(`dist/flow.js`). 엑셀·CSV 읽기와 열 자동 연결은 `dist/data.js`, 편집기는 `dist/app.js`.
+- 설치 없이 확인: `dist/index.html`을 Chrome·Edge로 연다.
+- 1.0 설치 파일(MSI·ZIP)은 엑셀 읽기 부품이 오래되어 내려받기를 중단했다.
 - 배포: dist/를 HTTPS 정적 사이트로 제공한다.
 - Windows: offline/의 설치·실행 스크립트와 dist/를 배포 패키지로 구성한다.
 - 패키지 갱신: `python scripts/package-offline.py`
@@ -26,3 +25,11 @@ MSI 설치판은 Windows 10/11 64비트 기준이며, 설치 화면은 영문·�
 DOM 환경과 실제 캔버스 엔진에서 바코드 PNG 생성, 반복 렌더링, 텍스트 측정/줄바꿈, mm 용지 설정, 파일 복원, 실행 취소/다시 실행, 데이터 바인딩, 출력 수량/범위, 잘못된 값 검사, 일련번호, 레이어/그룹/잠금, 모든 템플릿 SVG, 가져오기 검증, XLSX 한글 왕복, A4 페이지 배치, 롤 페이지 크기를 확인했다.
 
 브라우저의 실제 인쇄 창, PWA 설치 UI, Windows PowerShell 스크립트, 실제 바코드 스캐너 및 프린터 하드웨어는 이 환경에서 실행 검증하지 않았다.
+
+## 전문가용 편집 화면 (1.1 시험판 3단계)
+
+- 메뉴·도구 줄·도구 상자·빠른 속성·속성 창·데이터베이스 연결·페이지 설정·새 라벨·인쇄 창. 기존 쉬운 흐름은 「빠른 인쇄」 단추.
+- 파일: `dist/engine.js`(값 계산·검사·바코드 점 폭), `dist/pro.js`(화면), `dist/dialogs.js`(창), `dist/pro.css`.
+- 3단계: `dist/rules.js`(데이터 형식·변환·인쇄 조건·계산식·입력 양식 값), `dist/extra.js`(창·입력 양식·인쇄 이력·구성 요소).
+- 날짜 더하기: 개월을 먼저, 그 달에 같은 날짜가 없으면 말일. 계산식은 자체 해석기(eval 미사용).
+- 시험: `npm run verify` (기본 19 + 전문가용 화면 12 + 3단계 15).

@@ -9,7 +9,7 @@ with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
   if f.is_file() and f.suffix!='.zip':
    z.write(f,'LabelPOS-Studio/app/'+str(f.relative_to(root/'dist')))
    z.write(f,'LabelPOS-Studio/source/dist/'+str(f.relative_to(root/'dist')))
- for n in ['package.json','package-lock.json','FEATURE-COMPARISON.md','README.md','scripts/verify.cjs']:
+ for n in ['package.json','package-lock.json','FEATURE-COMPARISON.md','README.md','scripts/verify.cjs','scripts/verify-pro.cjs','scripts/verify-stage4.cjs']:
   if (root/n).exists():z.write(root/n,'LabelPOS-Studio/source/'+n)
  for f in (root/'dist').glob('*.js'):
   if 'https://' in f.read_text():pass
